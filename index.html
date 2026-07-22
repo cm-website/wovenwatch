@@ -1,0 +1,1438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WovenWatch – Calm Classroom Insights</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            overflow-x: hidden;
+            background: #0a0a1a;
+            color: #fff;
+        }
+
+        section {
+            min-height: 100vh;
+            scroll-margin-top: 100px;
+        }
+
+        /* ===== NAVBAR ===== */
+        .navbar {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 90%;
+            max-width: 1200px;
+            padding: 14px 30px;
+            background: rgba(20, 20, 50, 0.55);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-radius: 50px;
+            border: 1px solid rgba(64, 64, 192, 0.3);
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 30px rgba(64, 64, 192, 0.15);
+        }
+
+        .navbar-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+
+        .navbar-logo {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            object-fit: cover;
+        }
+
+        .navbar-name {
+            font-size: 18px;
+            font-weight: 600;
+            color: #fff;
+            letter-spacing: -0.3px;
+        }
+
+        .navbar-links {
+            display: flex;
+            list-style: none;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .navbar-links a {
+            text-decoration: none;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 14px;
+            font-weight: 500;
+            padding: 8px 16px;
+            border-radius: 20px;
+            transition: all 0.25s ease;
+        }
+
+        .navbar-links a:hover,
+        .navbar-links a.active {
+            color: #fff;
+            background: rgba(64, 64, 192, 0.4);
+        }
+
+        .navbar-links a.nav-download {
+            background: #4040c0;
+            color: #fff;
+            padding: 8px 20px;
+        }
+
+        .navbar-links a.nav-download:hover {
+            background: #5555d0;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 15px rgba(64, 64, 192, 0.5);
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 5px;
+            padding: 4px;
+        }
+
+        .hamburger span {
+            display: block;
+            width: 24px;
+            height: 2px;
+            background: #fff;
+            border-radius: 2px;
+            transition: all 0.3s ease;
+        }
+
+        .mobile-menu {
+            display: none;
+            position: fixed;
+            top: 90px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 90%;
+            max-width: 1200px;
+            background: rgba(15, 15, 40, 0.95);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-radius: 20px;
+            border: 1px solid rgba(64, 64, 192, 0.3);
+            padding: 20px;
+            z-index: 999;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .mobile-menu.open {
+            display: flex;
+        }
+
+        .mobile-menu a {
+            text-decoration: none;
+            color: rgba(255, 255, 255, 0.85);
+            font-size: 16px;
+            font-weight: 500;
+            padding: 12px 20px;
+            border-radius: 12px;
+            transition: all 0.2s ease;
+        }
+
+        .mobile-menu a:hover {
+            background: rgba(64, 64, 192, 0.3);
+            color: #fff;
+        }
+
+        /* ===== HERO ===== */
+        #hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding-top: 120px;
+            padding-bottom: 60px;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, #08081e 0%, #0f0f2e 40%, #121230 100%);
+        }
+
+        .hero-bg-orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.18;
+            pointer-events: none;
+        }
+
+        .hero-bg-orb-1 {
+            width: 600px;
+            height: 600px;
+            background: #4040c0;
+            top: -100px;
+            right: -150px;
+        }
+
+        .hero-bg-orb-2 {
+            width: 400px;
+            height: 400px;
+            background: #2060a0;
+            bottom: -80px;
+            left: -100px;
+        }
+
+        .hero-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 24px;
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            padding: 0 20px;
+        }
+
+        .hero-logo {
+            width: 150px;
+            height: 150px;
+            border-radius: 30px;
+            object-fit: cover;
+            box-shadow: 0 20px 60px rgba(64, 64, 192, 0.5), 0 0 0 1px rgba(255,255,255,0.08);
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(64, 64, 192, 0.2);
+            border: 1px solid rgba(64, 64, 192, 0.4);
+            border-radius: 20px;
+            padding: 6px 16px;
+            font-size: 13px;
+            color: #a0a0c0;
+            font-weight: 500;
+        }
+
+        .hero-badge span {
+            width: 6px;
+            height: 6px;
+            background: #4040c0;
+            border-radius: 50%;
+            display: inline-block;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(0.8); }
+        }
+
+        .hero-title {
+            font-size: clamp(48px, 8vw, 72px);
+            font-weight: 600;
+            letter-spacing: -2px;
+            line-height: 1.05;
+            color: #fff;
+        }
+
+        .hero-title .accent {
+            color: #4040c0;
+        }
+
+        .hero-tagline {
+            font-size: 19px;
+            color: rgba(255, 255, 255, 0.6);
+            max-width: 560px;
+            line-height: 1.6;
+            font-weight: 400;
+        }
+
+        .download-buttons {
+            display: flex;
+            gap: 16px;
+            align-items: center;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-top: 8px;
+        }
+
+        .download-btn {
+            display: inline-block;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .download-btn:hover {
+            transform: scale(1.05);
+            filter: brightness(1.1);
+        }
+
+        .download-btn img {
+            height: 52px;
+            display: block;
+            border-radius: 10px;
+        }
+
+        .hero-scroll-hint {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            color: rgba(255,255,255,0.3);
+            font-size: 12px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .scroll-arrow {
+            width: 20px;
+            height: 20px;
+            border-right: 2px solid rgba(255,255,255,0.3);
+            border-bottom: 2px solid rgba(255,255,255,0.3);
+            transform: rotate(45deg);
+            animation: bounce 1.8s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: rotate(45deg) translateY(0); }
+            50% { transform: rotate(45deg) translateY(4px); }
+        }
+
+        /* ===== FEATURES / CAROUSEL ===== */
+        #features {
+            min-height: 100vh;
+            background: linear-gradient(180deg, #07071a 0%, #0c0c26 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 80px 20px 60px;
+            overflow: hidden;
+        }
+
+        .section-label {
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: #4040c0;
+            margin-bottom: 12px;
+        }
+
+        .features-heading {
+            font-size: clamp(30px, 5vw, 48px);
+            font-weight: 600;
+            letter-spacing: -1.5px;
+            text-align: center;
+            color: #fff;
+            margin-bottom: 16px;
+        }
+
+        .features-sub {
+            font-size: 16px;
+            color: rgba(255,255,255,0.5);
+            text-align: center;
+            max-width: 500px;
+            margin-bottom: 48px;
+            line-height: 1.6;
+        }
+
+        .carousel-container {
+            position: relative;
+            width: 100%;
+            max-width: 900px;
+            height: 62vh;
+            min-height: 480px;
+            perspective: 1200px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .carousel {
+            position: relative;
+            width: 280px;
+            height: 100%;
+            transform-style: preserve-3d;
+        }
+
+        .carousel-slide {
+            position: absolute;
+            width: 280px;
+            height: auto;
+            max-height: 560px;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            transition: all 0.5s ease;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .carousel-slide img {
+            width: 100%;
+            height: auto;
+            max-height: 560px;
+            object-fit: contain;
+            border-radius: 32px;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(255,255,255,0.06);
+            display: block;
+        }
+
+        .carousel-slide.active {
+            opacity: 1;
+            transform: translate(-50%, -50%) scale(1) rotateY(0deg);
+            z-index: 10;
+            pointer-events: auto;
+        }
+
+        .carousel-slide.prev {
+            opacity: 0.55;
+            transform: translate(-130%, -50%) scale(0.78) rotateY(28deg);
+            z-index: 5;
+        }
+
+        .carousel-slide.next {
+            opacity: 0.55;
+            transform: translate(30%, -50%) scale(0.78) rotateY(-28deg);
+            z-index: 5;
+        }
+
+        .carousel-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: rgba(64, 64, 192, 0.25);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 1px solid rgba(64, 64, 192, 0.4);
+            color: #fff;
+            font-size: 20px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.25s ease;
+            z-index: 20;
+            user-select: none;
+        }
+
+        .carousel-btn:hover {
+            background: rgba(64, 64, 192, 0.55);
+            box-shadow: 0 0 20px rgba(64, 64, 192, 0.4);
+            transform: translateY(-50%) scale(1.05);
+        }
+
+        .carousel-btn-prev { left: 0; }
+        .carousel-btn-next { right: 0; }
+
+        .carousel-dots {
+            display: flex;
+            gap: 8px;
+            justify-content: center;
+            margin-top: 28px;
+        }
+
+        .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.2);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .dot.active {
+            background: #4040c0;
+            width: 24px;
+            border-radius: 4px;
+            box-shadow: 0 0 10px rgba(64, 64, 192, 0.6);
+        }
+
+        /* ===== FEATURE CARDS ===== */
+        .feature-cards-section {
+            background: #0c0c26;
+            padding: 80px 20px;
+        }
+
+        .feature-cards-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .feature-cards-heading {
+            font-size: clamp(28px, 4vw, 42px);
+            font-weight: 600;
+            text-align: center;
+            color: #fff;
+            margin-bottom: 12px;
+            letter-spacing: -1px;
+        }
+
+        .feature-cards-sub {
+            font-size: 16px;
+            color: rgba(255,255,255,0.5);
+            text-align: center;
+            margin-bottom: 52px;
+            max-width: 480px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.6;
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .feature-card {
+            background: rgba(255,255,255,0.04);
+            border: 1px solid rgba(64, 64, 192, 0.2);
+            border-radius: 20px;
+            padding: 28px 24px;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+
+        .feature-card:hover {
+            background: rgba(64, 64, 192, 0.1);
+            border-color: rgba(64, 64, 192, 0.4);
+            transform: translateY(-4px);
+            box-shadow: 0 16px 40px rgba(64, 64, 192, 0.15);
+        }
+
+        .card-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 14px;
+            background: rgba(64, 64, 192, 0.2);
+            border: 1px solid rgba(64, 64, 192, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            margin-bottom: 16px;
+        }
+
+        .card-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: #fff;
+            margin-bottom: 8px;
+        }
+
+        .card-desc {
+            font-size: 14px;
+            color: rgba(255,255,255,0.5);
+            line-height: 1.6;
+        }
+
+        /* ===== MISSION ===== */
+        #mission {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #08081e 0%, #0d0d28 60%, #0a0a20 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 80px 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .mission-bg-orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(100px);
+            opacity: 0.12;
+            pointer-events: none;
+        }
+
+        .mission-bg-orb-1 {
+            width: 500px;
+            height: 500px;
+            background: #2040a0;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .mission-content {
+            max-width: 800px;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .mission-quote-mark {
+            font-size: 120px;
+            line-height: 0.8;
+            color: rgba(64, 64, 192, 0.2);
+            font-family: Georgia, serif;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .mission-text {
+            font-size: clamp(26px, 4vw, 42px);
+            font-weight: 500;
+            line-height: 1.35;
+            color: rgba(255,255,255,0.9);
+            letter-spacing: -0.5px;
+        }
+
+        .mission-text .accent {
+            color: #4040c0;
+        }
+
+        .mission-text .accent-light {
+            color: #a0a0c0;
+        }
+
+        .mission-divider {
+            width: 60px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #4040c0, transparent);
+            margin: 36px auto;
+            border-radius: 2px;
+        }
+
+        .mission-sub {
+            font-size: 17px;
+            color: rgba(255,255,255,0.45);
+            line-height: 1.7;
+            max-width: 580px;
+            margin: 0 auto;
+        }
+
+        /* ===== PRIVACY ===== */
+        .privacy-section {
+            background: #080818;
+            padding: 80px 20px;
+        }
+
+        .privacy-inner {
+            max-width: 900px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .privacy-text h2 {
+            font-size: clamp(26px, 3.5vw, 38px);
+            font-weight: 600;
+            color: #fff;
+            margin-bottom: 16px;
+            letter-spacing: -0.8px;
+        }
+
+        .privacy-text p {
+            font-size: 16px;
+            color: rgba(255,255,255,0.5);
+            line-height: 1.7;
+            margin-bottom: 16px;
+        }
+
+        .privacy-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(64, 64, 192, 0.15);
+            border: 1px solid rgba(64, 64, 192, 0.3);
+            border-radius: 20px;
+            padding: 8px 18px;
+            font-size: 13px;
+            color: #a0a0c0;
+            font-weight: 500;
+        }
+
+        .privacy-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .privacy-card-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .privacy-mini-card {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(64, 64, 192, 0.18);
+            border-radius: 16px;
+            padding: 20px 18px;
+        }
+
+        .privacy-mini-card .icon {
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+
+        .privacy-mini-card h4 {
+            font-size: 14px;
+            font-weight: 600;
+            color: #fff;
+            margin-bottom: 6px;
+        }
+
+        .privacy-mini-card p {
+            font-size: 12px;
+            color: rgba(255,255,255,0.4);
+            line-height: 1.5;
+        }
+
+        /* ===== FOUNDER ===== */
+        #about {
+            min-height: 100vh;
+            background: linear-gradient(180deg, #07071a 0%, #0a0a22 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 80px 20px;
+        }
+
+        .founder-card {
+            background: rgba(255,255,255,0.04);
+            border: 1px solid rgba(64, 64, 192, 0.25);
+            border-radius: 28px;
+            padding: 60px 50px;
+            text-align: center;
+            max-width: 620px;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            box-shadow: 0 30px 80px rgba(0,0,0,0.4), 0 0 0 1px rgba(64,64,192,0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .founder-card::before {
+            content: '';
+            position: absolute;
+            top: -1px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #4040c0, transparent);
+        }
+
+        .founder-label {
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: #4040c0;
+            margin-bottom: 28px;
+        }
+
+        .founder-avatar {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid rgba(64, 64, 192, 0.4);
+            box-shadow: 0 0 40px rgba(64, 64, 192, 0.3);
+            margin: 0 auto 24px;
+            display: block;
+        }
+
+        .founder-name {
+            font-size: 32px;
+            font-weight: 600;
+            color: #fff;
+            letter-spacing: -0.8px;
+            margin-bottom: 6px;
+        }
+
+        .founder-role {
+            font-size: 14px;
+            color: #4040c0;
+            font-weight: 500;
+            margin-bottom: 24px;
+            letter-spacing: 0.3px;
+        }
+
+        .founder-bio {
+            font-size: 16px;
+            color: rgba(255,255,255,0.55);
+            line-height: 1.75;
+            max-width: 480px;
+            margin: 0 auto 28px;
+        }
+
+        .founder-social {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .social-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 16px;
+            border-radius: 20px;
+            background: rgba(64, 64, 192, 0.15);
+            border: 1px solid rgba(64, 64, 192, 0.3);
+            color: rgba(255,255,255,0.7);
+            font-size: 13px;
+            text-decoration: none;
+            transition: all 0.25s ease;
+        }
+
+        .social-link:hover {
+            background: rgba(64, 64, 192, 0.3);
+            color: #fff;
+        }
+
+        /* ===== DOWNLOAD CTA ===== */
+        #download {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #07071a 0%, #0c0c28 50%, #08081e 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 80px 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-orb-1 {
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(64,64,192,0.25) 0%, transparent 70%);
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+        }
+
+        .cta-orb-2 {
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(32,96,160,0.2) 0%, transparent 70%);
+            top: 20%;
+            left: 15%;
+            pointer-events: none;
+        }
+
+        .cta-content {
+            text-align: center;
+            position: relative;
+            z-index: 1;
+            max-width: 700px;
+        }
+
+        .cta-eyebrow {
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: #4040c0;
+            margin-bottom: 20px;
+        }
+
+        .cta-headline {
+            font-size: clamp(38px, 6vw, 64px);
+            font-weight: 600;
+            letter-spacing: -2px;
+            line-height: 1.05;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #fff 0%, #a0a0c0 60%, #4040c0 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .cta-sub {
+            font-size: 18px;
+            color: rgba(255,255,255,0.5);
+            max-width: 480px;
+            margin: 0 auto 40px;
+            line-height: 1.65;
+        }
+
+        .not-medical {
+            margin-top: 36px;
+            padding: 14px 24px;
+            background: rgba(255,255,255,0.04);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 12px;
+            font-size: 12px;
+            color: rgba(255,255,255,0.3);
+            line-height: 1.5;
+            max-width: 480px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background: #050510;
+            border-top: 1px solid rgba(64, 64, 192, 0.15);
+            padding: 40px 40px;
+        }
+
+        .footer-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .footer-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .footer-logo {
+            width: 36px;
+            height: 36px;
+            border-radius: 9px;
+            object-fit: cover;
+        }
+
+        .footer-brand-name {
+            font-size: 16px;
+            font-weight: 600;
+            color: #fff;
+        }
+
+        .footer-right {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 6px;
+        }
+
+        .footer-email {
+            color: #4040c0;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: color 0.2s ease;
+        }
+
+        .footer-email:hover {
+            color: #6060d8;
+        }
+
+        .footer-copy {
+            font-size: 13px;
+            color: rgba(255,255,255,0.25);
+        }
+
+        /* ===== ANIMATIONS ===== */
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .animate-on-scroll.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .animate-delay-1 { transition-delay: 0.1s; }
+        .animate-delay-2 { transition-delay: 0.2s; }
+        .animate-delay-3 { transition-delay: 0.3s; }
+        .animate-delay-4 { transition-delay: 0.4s; }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .navbar-links { display: none; }
+            .hamburger { display: flex; }
+
+            h1 { font-size: 36px; }
+
+            .hero-title { font-size: 40px; letter-spacing: -1.5px; }
+            .hero-logo { width: 110px; height: 110px; border-radius: 24px; }
+
+            .download-buttons { flex-direction: column; gap: 12px; }
+
+            .carousel-container { height: 55vh; min-height: 400px; }
+
+            .carousel-slide img {
+                max-width: 220px;
+                max-height: 460px;
+            }
+
+            .carousel-slide { width: 220px; }
+            .carousel { width: 220px; }
+
+            .carousel-slide.prev {
+                transform: translate(-120%, -50%) scale(0.75) rotateY(28deg);
+            }
+
+            .carousel-slide.next {
+                transform: translate(20%, -50%) scale(0.75) rotateY(-28deg);
+            }
+
+            .cards-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .privacy-inner {
+                grid-template-columns: 1fr;
+            }
+
+            .privacy-card-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .founder-card {
+                padding: 40px 28px;
+            }
+
+            .footer-inner {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+            }
+
+            .footer-right {
+                align-items: center;
+            }
+
+            .mission-text { font-size: 24px; }
+        }
+
+        @media (max-width: 480px) {
+            .carousel-btn-prev { left: 2px; }
+            .carousel-btn-next { right: 2px; }
+
+            .privacy-card-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .founder-avatar { width: 140px; height: 140px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar" id="navbar">
+        <a href="#hero" class="navbar-brand">
+            <img src="logo.png" alt="WovenWatch Logo" class="navbar-logo">
+            <span class="navbar-name">WovenWatch</span>
+        </a>
+        <ul class="navbar-links">
+            <li><a href="#hero" class="active">Home</a></li>
+            <li><a href="#features">Screenshots</a></li>
+            <li><a href="#mission">Mission</a></li>
+            <li><a href="#about">Founder</a></li>
+            <li><a href="#download" class="nav-download">Download</a></li>
+        </ul>
+        <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </nav>
+
+    <!-- MOBILE MENU -->
+    <div class="mobile-menu" id="mobileMenu">
+        <a href="#hero" onclick="closeMenu()">Home</a>
+        <a href="#features" onclick="closeMenu()">Screenshots</a>
+        <a href="#mission" onclick="closeMenu()">Mission</a>
+        <a href="#about" onclick="closeMenu()">Founder</a>
+        <a href="#download" onclick="closeMenu()">Download</a>
+    </div>
+
+    <!-- HERO -->
+    <section id="hero">
+        <div class="hero-bg-orb hero-bg-orb-1"></div>
+        <div class="hero-bg-orb hero-bg-orb-2"></div>
+        <div class="hero-content">
+            <div class="hero-badge animate-on-scroll">
+                <span></span> Now Available on the App Store
+            </div>
+            <img src="logo.png" alt="WovenWatch" class="hero-logo animate-on-scroll animate-delay-1">
+            <h1 class="hero-title animate-on-scroll animate-delay-2">Woven<span class="accent">Watch</span></h1>
+            <p class="hero-tagline animate-on-scroll animate-delay-3">
+                A calm, glanceable dashboard that helps teachers and caregivers support every student — right from the wrist.
+            </p>
+            <div class="download-buttons animate-on-scroll animate-delay-4">
+                <a href="https://apps.apple.com/us/app/wovenwatch/id6787783832" class="download-btn" target="_blank" rel="noopener">
+                    <img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" alt="Download on the App Store">
+                </a>
+            </div>
+        </div>
+        <div class="hero-scroll-hint">
+            <div class="scroll-arrow"></div>
+        </div>
+    </section>
+
+    <!-- FEATURES / CAROUSEL -->
+    <section id="features">
+        <div class="section-label animate-on-scroll">App Screenshots</div>
+        <h2 class="features-heading animate-on-scroll animate-delay-1">See It in Action</h2>
+        <p class="features-sub animate-on-scroll animate-delay-2">A clear, color-coded view of your classroom's activity — updated every few seconds.</p>
+
+        <div class="carousel-container" id="carouselContainer">
+            <button class="carousel-btn carousel-btn-prev" onclick="prevSlide()" aria-label="Previous screenshot">&#8249;</button>
+
+            <div class="carousel">
+                <div class="carousel-slide" data-index="0">
+                    <img src="appSS/screenshot1.png" alt="WovenWatch Screenshot 1">
+                </div>
+                <div class="carousel-slide" data-index="1">
+                    <img src="appSS/screenshot2.png" alt="WovenWatch Screenshot 2">
+                </div>
+                <div class="carousel-slide" data-index="2">
+                    <img src="appSS/screenshot3.png" alt="WovenWatch Screenshot 3">
+                </div>
+                <div class="carousel-slide" data-index="3">
+                    <img src="appSS/screenshot4.png" alt="WovenWatch Screenshot 4">
+                </div>
+                <div class="carousel-slide" data-index="4">
+                    <img src="appSS/screenshot5.png" alt="WovenWatch Screenshot 5">
+                </div>
+                <div class="carousel-slide" data-index="5">
+                    <img src="appSS/screenshot6.png" alt="WovenWatch Screenshot 6">
+                </div>
+            </div>
+
+            <button class="carousel-btn carousel-btn-next" onclick="nextSlide()" aria-label="Next screenshot">&#8250;</button>
+        </div>
+
+        <div class="carousel-dots" id="carouselDots">
+            <div class="dot active" onclick="goToSlide(0)"></div>
+            <div class="dot" onclick="goToSlide(1)"></div>
+            <div class="dot" onclick="goToSlide(2)"></div>
+            <div class="dot" onclick="goToSlide(3)"></div>
+            <div class="dot" onclick="goToSlide(4)"></div>
+            <div class="dot" onclick="goToSlide(5)"></div>
+        </div>
+    </section>
+
+    <!-- FEATURE CARDS -->
+    <div class="feature-cards-section">
+        <div class="feature-cards-inner">
+            <p class="section-label" style="text-align:center;" data-label>Features</p>
+            <h2 class="feature-cards-heading animate-on-scroll">Everything you need at a glance</h2>
+            <p class="feature-cards-sub animate-on-scroll animate-delay-1">Designed for busy classrooms where every second counts.</p>
+            <div class="cards-grid">
+                <div class="feature-card animate-on-scroll">
+                    <div class="card-icon">🟢</div>
+                    <div class="card-title">Live Activity Status</div>
+                    <p class="card-desc">See each student's current state — calm, low fidgeting, or high fidgeting — updated every few seconds while a watch is connected.</p>
+                </div>
+                <div class="feature-card animate-on-scroll animate-delay-1">
+                    <div class="card-icon">🏷️</div>
+                    <div class="card-title">Classes & Rosters</div>
+                    <p class="card-desc">Group watches into classes with a name and color, and manage every roster from a single home screen.</p>
+                </div>
+                <div class="feature-card animate-on-scroll animate-delay-2">
+                    <div class="card-icon">👤</div>
+                    <div class="card-title">Student Profiles</div>
+                    <p class="card-desc">Assign a watch to each student and edit names or initials at any time. Rosters stay private to your account.</p>
+                </div>
+                <div class="feature-card animate-on-scroll animate-delay-3">
+                    <div class="card-icon">📡</div>
+                    <div class="card-title">Simple Pairing</div>
+                    <p class="card-desc">Scan, tap, connect. Nearby Woven Watches are discovered automatically over Bluetooth — no configuration required.</p>
+                </div>
+                <div class="feature-card animate-on-scroll">
+                    <div class="card-icon">⏱️</div>
+                    <div class="card-title">Fidgeting Time</div>
+                    <p class="card-desc">A running total of active-movement time per student for the session helps you spot patterns over time.</p>
+                </div>
+                <div class="feature-card animate-on-scroll animate-delay-1">
+                    <div class="card-icon">📶</div>
+                    <div class="card-title">Watch Details</div>
+                    <p class="card-desc">View connection status, signal strength, and last-seen time for every device — all from one screen.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MISSION -->
+    <section id="mission">
+        <div class="mission-bg-orb mission-bg-orb-1"></div>
+        <div class="mission-content">
+            <span class="mission-quote-mark animate-on-scroll">"</span>
+            <p class="mission-text animate-on-scroll animate-delay-1">
+                Every student deserves a <span class="accent">calm, supported</span> learning environment —<br>
+                and every caregiver deserves the <span class="accent-light">clarity</span> to make that happen.
+            </p>
+            <div class="mission-divider animate-on-scroll animate-delay-2"></div>
+            <p class="mission-sub animate-on-scroll animate-delay-3">
+                WovenWatch was built to bridge the gap between what students feel and what the room can see — quietly, respectfully, and without putting raw data anywhere it shouldn't be.
+            </p>
+        </div>
+    </section>
+
+    <!-- PRIVACY -->
+    <div class="privacy-section">
+        <div class="privacy-inner">
+            <div class="privacy-text animate-on-scroll">
+                <p class="section-label">Privacy By Design</p>
+                <h2>Your data stays where it belongs.</h2>
+                <p>Activity recognition happens entirely on the watch itself, so raw motion data never leaves the wearable. The app stores only what you choose to enter.</p>
+                <p>We recommend identifying students by initials or nicknames — because thoughtful design starts with the smallest choices.</p>
+                <div class="privacy-pills">
+                    <span class="privacy-pill">🔒 On-device sensing</span>
+                    <span class="privacy-pill">🛡️ No raw motion upload</span>
+                    <span class="privacy-pill">🔑 Private accounts</span>
+                </div>
+            </div>
+            <div class="privacy-card-grid animate-on-scroll animate-delay-2">
+                <div class="privacy-mini-card">
+                    <div class="icon">⌚</div>
+                    <h4>On-Device AI</h4>
+                    <p>Fidgeting recognition runs locally on the watch.</p>
+                </div>
+                <div class="privacy-mini-card">
+                    <div class="icon">🚫</div>
+                    <h4>No Motion Data</h4>
+                    <p>Raw sensor data stays on the wearable, always.</p>
+                </div>
+                <div class="privacy-mini-card">
+                    <div class="icon">✏️</div>
+                    <h4>Initials OK</h4>
+                    <p>We recommend names or initials, not full identifiers.</p>
+                </div>
+                <div class="privacy-mini-card">
+                    <div class="icon">🔐</div>
+                    <h4>Secure Sign-In</h4>
+                    <p>Your classes and rosters are private to your account.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOUNDER -->
+    <section id="about">
+        <div class="founder-card animate-on-scroll">
+            <p class="founder-label">Meet the Founder</p>
+            <img src="logo.png" alt="Crystal Zhu" class="founder-avatar">
+            <h2 class="founder-name">Crystal Zhu</h2>
+            <p class="founder-role">Student Entrepreneur &amp; Developer</p>
+            <p class="founder-bio">
+                Crystal is a high school student entrepreneur who builds real solutions to real problems. Driven by a passion for inclusive technology, she created WovenWatch to give teachers and caregivers a dignified, privacy-first tool for supporting students in special-needs classrooms. Crystal believes that thoughtful software can make a profound difference in the lives of those who need it most.
+            </p>
+            <div class="founder-social">
+                <a href="mailto:hello@codingmind.com" class="social-link">✉️ Get in Touch</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- DOWNLOAD CTA -->
+    <section id="download">
+        <div class="cta-orb-1"></div>
+        <div class="cta-orb-2"></div>
+        <div class="cta-content">
+            <p class="cta-eyebrow animate-on-scroll">Available Now</p>
+            <h2 class="cta-headline animate-on-scroll animate-delay-1">Ready to Transform Your Classroom?</h2>
+            <p class="cta-sub animate-on-scroll animate-delay-2">Download WovenWatch today and give your students the calm, supported environment they deserve — one glance at a time.</p>
+            <div class="download-buttons animate-on-scroll animate-delay-3">
+                <a href="https://apps.apple.com/us/app/wovenwatch/id6787783832" class="download-btn" target="_blank" rel="noopener">
+                    <img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" alt="Download on the App Store">
+                </a>
+            </div>
+            <p class="not-medical animate-on-scroll animate-delay-4">
+                ⚕️ WovenWatch is a care-coordination tool. It does not diagnose, treat, or monitor any medical condition. Always consult qualified professionals for medical decisions.
+            </p>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-inner">
+            <div class="footer-brand">
+                <img src="logo.png" alt="WovenWatch" class="footer-logo">
+                <span class="footer-brand-name">WovenWatch</span>
+            </div>
+            <div class="footer-right">
+                <a href="mailto:hello@codingmind.com" class="footer-email">hello@codingmind.com</a>
+                <p class="footer-copy">© 2026 WovenWatch. Created by Crystal Zhu.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // ===== CAROUSEL =====
+        const slides = document.querySelectorAll('.carousel-slide');
+        const totalSlides = slides.length;
+        let currentSlide = 0;
+
+        function updateCarousel() {
+            slides.forEach((slide, index) => {
+                slide.classList.remove('active', 'prev', 'next');
+                if (index === currentSlide) {
+                    slide.classList.add('active');
+                } else if (index === (currentSlide - 1 + totalSlides) % totalSlides) {
+                    slide.classList.add('prev');
+                } else if (index === (currentSlide + 1) % totalSlides) {
+                    slide.classList.add('next');
+                }
+            });
+            updateDots();
+        }
+
+        function updateDots() {
+            const dots = document.querySelectorAll('.dot');
+            dots.forEach((dot, index) => {
+                dot.classList.toggle('active', index === currentSlide);
+            });
+        }
+
+        function nextSlide() {
+            currentSlide = (currentSlide + 1) % totalSlides;
+            updateCarousel();
+        }
+
+        function prevSlide() {
+            currentSlide = (currentSlide - 1 + totalSlides) % totalSlides;
+            updateCarousel();
+        }
+
+        function goToSlide(index) {
+            currentSlide = index;
+            updateCarousel();
+            clearInterval(autoPlay);
+            autoPlay = setInterval(nextSlide, 4000);
+        }
+
+        let autoPlay = setInterval(nextSlide, 4000);
+
+        const carouselContainer = document.getElementById('carouselContainer');
+        carouselContainer.addEventListener('mouseenter', () => clearInterval(autoPlay));
+        carouselContainer.addEventListener('mouseleave', () => {
+            autoPlay = setInterval(nextSlide, 4000);
+        });
+
+        updateCarousel();
+
+        // ===== HAMBURGER MENU =====
+        function toggleMenu() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('open');
+        }
+
+        function closeMenu() {
+            document.getElementById('mobileMenu').classList.remove('open');
+        }
+
+        // ===== SMOOTH SCROLL =====
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+
+        // ===== INTERSECTION OBSERVER =====
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.animate-on-scroll').forEach(el => {
+            observer.observe(el);
+        });
+
+        // ===== ACTIVE NAV ON SCROLL =====
+        const sections = document.querySelectorAll('section[id]');
+        const navLinks = document.querySelectorAll('.navbar-links a');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - 150;
+                if (window.scrollY >= sectionTop) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === '#' + current) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        // Close mobile menu on outside click
+        document.addEventListener('click', (e) => {
+            const menu = document.getElementById('mobileMenu');
+            const hamburger = document.getElementById('hamburger');
+            if (!menu.contains(e.target) && !hamburger.contains(e.target)) {
+                menu.classList.remove('open');
+            }
+        });
+
+        // Touch/swipe support for carousel
+        let touchStartX = 0;
+        let touchEndX = 0;
+
+        carouselContainer.addEventListener('touchstart', (e) => {
+            touchStartX = e.changedTouches[0].screenX;
+        }, { passive: true });
+
+        carouselContainer.addEventListener('touchend', (e) => {
+            touchEndX = e.changedTouches[0].screenX;
+            const diff = touchStartX - touchEndX;
+            if (Math.abs(diff) > 40) {
+                if (diff > 0) {
+                    nextSlide();
+                } else {
+                    prevSlide();
+                }
+                clearInterval(autoPlay);
+                autoPlay = setInterval(nextSlide, 4000);
+            }
+        }, { passive: true });
+    </script>
+</body>
+</html>
